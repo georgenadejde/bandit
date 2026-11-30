@@ -10,18 +10,15 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="scanlines"></div>
-
 <nav id="navbar">
   <div class="nav-inner">
     <a href="{{ '/' | relative_url }}" class="nav-logo">
-      <span class="prompt">~/george/bandit</span><span class="cursor-blink">_</span>
+      <span class="prompt">~/george/bandit</span>
     </a>
     <div class="nav-right">
       <a href="https://georgenadejde.github.io" target="_blank" rel="noopener noreferrer" class="nav-link"><span class="cmd-prefix">~/</span>portfolio</a>
@@ -38,7 +35,7 @@
       <h1 class="index-title">Bandit Writeups</h1>
       <p class="index-desc">OverTheWire Bandit wargame — levels 8 through 33. Each writeup covers the solution methodology, tools used, and key takeaways.</p>
       <a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer" class="otw-badge">
-        OverTheWire · Bandit ↗
+        Play Bandit on OverTheWire
       </a>
     </div>
 
@@ -46,18 +43,18 @@
     <div class="stats-bar">
       <div class="stat">
         <span class="stat-num">{{ site.pages | where: "layout", "writeup" | where: "name", "README.md" | size }}</span>
-        <span class="stat-label">Levels</span>
+        <span class="stat-label">levels</span>
       </div>
       <div class="stat">
         <span class="stat-num" id="shownCount">0</span>
-        <span class="stat-label">Showing</span>
+        <span class="stat-label">shown</span>
       </div>
     </div>
 
     <!-- Search -->
     <div class="search-bar">
       <span class="search-prefix">$ grep -r "</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="search levels..." autocomplete="off" spellcheck="false" />
+      <input type="text" id="searchInput" class="search-input" placeholder="level, command or topic" autocomplete="off" spellcheck="false" />
       <span class="search-suffix">" ./</span>
     </div>
 
@@ -192,11 +189,11 @@ const tagList = document.getElementById('tagList');
 const tagFilter = document.getElementById('tagFilter');
 const expandBtn = document.createElement('button');
 expandBtn.className = 'tag-expand-btn';
-expandBtn.innerHTML = '<span>show more ↓</span>';
+expandBtn.innerHTML = '<span>show all tags</span>';
 tagFilter.appendChild(expandBtn);
 expandBtn.addEventListener('click', () => {
   const expanded = tagList.classList.toggle('expanded');
-  expandBtn.querySelector('span').textContent = expanded ? 'show less ↑' : 'show more ↓';
+  expandBtn.querySelector('span').textContent = expanded ? 'show fewer tags' : 'show all tags';
 });
 </script>
 

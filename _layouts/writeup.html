@@ -10,18 +10,15 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="scanlines"></div>
-
 <nav id="navbar">
   <div class="nav-inner">
     <a href="{{ '/' | relative_url }}" class="nav-logo">
-      <span class="prompt">~/george/bandit</span><span class="cursor-blink">_</span>
+      <span class="prompt">~/george/bandit</span>
     </a>
     <div class="nav-right">
       <a href="{{ '/' | relative_url }}" class="nav-link"><span class="cmd-prefix">./</span>index</a>
@@ -36,7 +33,7 @@
     <!-- Breadcrumb -->
     <div class="breadcrumb">
       <a href="{{ '/' | relative_url }}">bandit</a>
-      <span class="breadcrumb-sep">→</span>
+      <span class="breadcrumb-sep">/</span>
       <span>{{ page.title }}</span>
     </div>
 
@@ -89,23 +86,23 @@
         {% assign prev_index = current_index | minus: 1 %}
         {% assign prev_page = writeup_levels[prev_index] %}
         <a href="{{ prev_page.url | relative_url }}" class="level-nav-btn level-nav-prev">
-          ← {{ prev_page.title }}
+          Previous: {{ prev_page.title }}
         </a>
       {% else %}
         <span></span>
       {% endif %}
 
-      <a href="{{ '/' | relative_url }}" class="btn-ghost">↑ Index</a>
+      <a href="{{ '/' | relative_url }}" class="btn-ghost">All levels</a>
 
       {% if current_index != nil %}
         {% assign next_index = current_index | plus: 1 %}
         {% assign next_page = writeup_levels[next_index] %}
         {% if next_page %}
         <a href="{{ next_page.url | relative_url }}" class="level-nav-btn level-nav-next">
-          {{ next_page.title }} →
+          Next: {{ next_page.title }}
         </a>
         {% else %}
-        <span class="level-nav-end">🏁 Final level</span>
+        <span class="level-nav-end">Final level</span>
         {% endif %}
       {% endif %}
     </div>
